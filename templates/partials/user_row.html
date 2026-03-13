@@ -1,0 +1,10 @@
+<tr id="user-{{ user.id }}">
+  <td class="px-4 py-2 text-sm">{{ user.username }}</td>
+  <td class="px-4 py-2 text-sm">{{ user.roles | join(", ") }}</td>
+  <td class="px-4 py-2 text-sm">{{ "Active" if user.is_active else "Inactive" }}</td>
+  <td class="px-4 py-2 text-sm">{{ user.last_login or "Never" }}</td>
+  <td class="px-4 py-2 text-sm">
+    <button hx-delete="/auth/users/{{ user.id }}" hx-target="#user-{{ user.id }}" hx-swap="outerHTML"
+      class="text-red-400 hover:text-red-300 text-xs">Delete</button>
+  </td>
+</tr>

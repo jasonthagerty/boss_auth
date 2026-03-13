@@ -1,0 +1,10 @@
+<tr id="key-{{ key.id }}">
+  <td class="px-4 py-2 text-sm font-mono">{{ key.key_prefix }}...</td>
+  <td class="px-4 py-2 text-sm">{{ key.name }}</td>
+  <td class="px-4 py-2 text-sm">{{ key.expires_at or "Never" }}</td>
+  <td class="px-4 py-2 text-sm">{{ key.last_used_at or "Never" }}</td>
+  <td class="px-4 py-2 text-sm">
+    <button hx-delete="/auth/api-keys/{{ key.id }}" hx-target="#key-{{ key.id }}" hx-swap="outerHTML"
+      class="text-red-400 hover:text-red-300 text-xs">Revoke</button>
+  </td>
+</tr>
