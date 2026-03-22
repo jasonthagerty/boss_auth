@@ -25,7 +25,7 @@ from boss_auth.models import SessionDB, UserDB, UserRoleDB
 
 audit = logging.getLogger("boss_auth.audit")
 
-_TEMPLATES_DIR = pathlib.Path(__file__).parent.parent.parent / "templates"
+_TEMPLATES_DIR = pathlib.Path(__file__).parent.parent / "templates"
 _templates = Jinja2Templates(directory=str(_TEMPLATES_DIR))
 
 
